@@ -1,7 +1,7 @@
 import guru.springframework.Dollar;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class MoneyTest {
 
@@ -15,6 +15,12 @@ public class MoneyTest {
         assertEquals(15, product.amount);
     }
 
+    @Test
+    public void testEquality() {
+        assertTrue(new Dollar(5).equals(new Dollar(5)));
+        assertFalse(new Dollar(5).equals(new Dollar(6)));
+    }
+
 }
 
 
@@ -22,7 +28,10 @@ public class MoneyTest {
 $5 + 10 CHF = $10 if rate is 2:1
 ---$5 * 2 = $10 -- DONE
 Make "amount" private
-Dollar side effects?
+--- Dollar side effects? -- DONE
 Money rounding?
-
+--- equals() --DONE
+hashCode()
+Equal null
+Equal Object
  */
