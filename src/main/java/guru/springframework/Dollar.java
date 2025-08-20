@@ -4,11 +4,12 @@ public class Dollar {
 
     public int amount;
 
-    public Dollar(int i) {
-        this.amount = i;
+    public Dollar(int amount) {
+        this.amount = amount;
     }
 
-    public void times(int i) {
-       amount *= i;
+    public Dollar times(int multiplier) {
+
+       return new Dollar(amount*multiplier);
     }
 }
